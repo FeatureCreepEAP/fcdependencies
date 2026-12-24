@@ -54,3 +54,11 @@ Maven (`<configuration>` of `com.asbestosstar:fcdependencies-maven-plugin`):
 The FeatureCreep versions are required when `runMode` is `featurecreep`. The artifacts resolve from the project's repositories. `featurecreepMinecraftApiVersion` is the `featurecreepmc-<minecraftVersion>` artifact.
 
 Maven runs Minecraft with `javaExecutable` (default: the JVM running Maven). Use JDK 25.
+
+### Developing on Solaris SPARC
+
+Run `./gradlew runClient` or `mvn fcdependencies:run-client` normally with a native JDK 25. Detection uses the build JVM (SunOS or Solaris, `sparcv9`, `sparc64`, or `sun4v`), not a remote target. Both vanilla and FeatureCreep clients use Mojang's module versions to replace stock LWJGL 3 Java and native JARs from http://asbestosstar.egoism.jp/sparcsolarisports/lwjgl/ without a game-version list. Servers do not need these ports.
+
+**Work in progress:** These ports have no hashes until complete. HTTP allows modification in transit; archive checks cannot authenticate executable code. Use only on a trusted network. Official library checksum checks remain in place.
+
+If Mojang is unreachable, a matching cached version.json and all required downloads must already be present. Missing ports stop preparation rather than launching incompatible binaries. To refresh a replaced port, remove its cached JAR under the Minecraft version's `libraries/jp/egoism/asbestosstar/lwjgl/solaris/sparc64/` and prepare again. Native files are extracted under `libraries/featurecreep/solaris-sparc64/` and added to both Java and LWJGL library paths.

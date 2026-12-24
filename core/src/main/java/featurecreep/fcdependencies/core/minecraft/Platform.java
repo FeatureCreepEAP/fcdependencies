@@ -18,9 +18,18 @@ public final class Platform {
 	public static Platform current() {
 		String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
 		String rawArch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
+		if ((os.equals("sunos") || os.equals("solaris")) && isSparc64(rawArch)) return new Platform("solaris", "sparc64");
 		String osName = os.contains("mac") ? "osx" : os.contains("win") ? "windows" : "linux";
 		String arch = rawArch.equals("aarch64") || rawArch.equals("arm64") ? "arm64" : "x86_64";
 		return new Platform(osName, arch);
+	}
+
+	private static boolean isSparc64(String arch) {
+		return arch.equals("sparcv9") || arch.equals("sparc64") || arch.equals("sun4v");
+	}
+
+	boolean isSolarisSparc() {
+		return osName.equals("solaris") && isSparc64(arch);
 	}
 
 	public String osName() {

@@ -76,6 +76,12 @@ public final class LaunchProfile {
 			}
 		}
 
+		if (platform.isSolarisSparc() && classpath.stream().anyMatch(path -> path.contains(SolarisLwjgl.PREFIX))) {
+			Path ports = SolarisLwjgl.nativeDir(layout.libraryDir());
+			jvm.removeIf(arg -> arg.startsWith("-Dorg.lwjgl.librarypath=") || arg.startsWith("-Djava.library.path="));
+			jvm.add("-Dorg.lwjgl.librarypath=" + ports);
+			jvm.add("-Djava.library.path=" + ports + File.pathSeparator + layout.nativesDir());
+		}
 		return new LaunchProfile(versionJson.get("mainClass").asString(), classpath, withoutClasspath(jvm), game);
 	}
 

@@ -15,8 +15,18 @@ public final class MinecraftPreparer {
 	public static void prepare(String version, MinecraftSide side, Path root, Consumer<String> log) throws Exception {
 		Files.createDirectories(root.resolve("natives"));
 
-		ModelNode json = new MinecraftVersionManifestService().getVersionJson(version);
-		Files.writeString(root.resolve(LaunchPlanner.VERSION_JSON), json.toJSONString(true));
+		Path metadata = root.resolve(LaunchPlanner.VERSION_JSON);
+		ModelNode json;
+		try {
+			json = new MinecraftVersionManifestService().getVersionJson(version);
+		} catch (java.io.IOException offline) {
+			if (side != MinecraftSide.CLIENT || !Platform.current().isSolarisSparc()) throw offline;
+			log.accept("WARNING: Cannot reach Mojang. Solaris SPARC requires cached version metadata and all required ports.");
+			if (!Files.isRegularFile(metadata)) throw offline;
+			json = ModelNode.fromJSONString(Files.readString(metadata));
+			if (!MinecraftVersionSupport.resolveManifestVersion(version).equals(json.get("id").asString())) throw offline;
+		}
+		Files.writeString(metadata, json.toJSONString(true));
 
 		MinecraftDownloader downloader = new MinecraftDownloader(log);
 		downloader.downloadSide(json, side, root);

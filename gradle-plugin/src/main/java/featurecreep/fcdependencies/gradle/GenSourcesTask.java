@@ -24,6 +24,7 @@ import featurecreep.fcdependencies.core.minecraft.MinecraftProcessor;
 import featurecreep.fcdependencies.core.minecraft.MinecraftResult;
 import featurecreep.fcdependencies.core.minecraft.MinecraftSide;
 
+@org.gradle.work.DisableCachingByDefault(because = "Source generation uses local repository files not tracked as task inputs")
 public abstract class GenSourcesTask extends DefaultTask {
 
 	@Input

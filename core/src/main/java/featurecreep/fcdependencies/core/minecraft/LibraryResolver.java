@@ -18,7 +18,9 @@ public final class LibraryResolver {
 		List<Artifact> artifacts = new ArrayList<>();
 		if (!versionJson.hasDefined("libraries")) return artifacts;
 
+		SolarisLwjgl ports = platform.isSolarisSparc() ? new SolarisLwjgl() : null;
 		for (ModelNode library : versionJson.get("libraries").asList()) {
+			if (ports != null && ports.collect(library)) continue;
 			if (!platform.allowed(library.hasDefined("rules") ? library.get("rules") : null)) continue;
 			if (!library.hasDefined("downloads")) continue;
 
@@ -37,6 +39,7 @@ public final class LibraryResolver {
 				}
 			}
 		}
+		if (ports != null) ports.appendTo(artifacts);
 		return artifacts;
 	}
 

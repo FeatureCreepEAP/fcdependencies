@@ -37,8 +37,21 @@ public final class MinecraftDownloader {
 	}
 
 	public void downloadLibraries(List<LibraryResolver.Artifact> artifacts, Path libraryDir) throws IOException {
+		var extracted = new java.util.HashSet<String>();
+		if (artifacts.stream().anyMatch(a -> a.path().startsWith(SolarisLwjgl.PREFIX))) log.accept(SolarisLwjgl.WARNING);
 		for (LibraryResolver.Artifact artifact : artifacts) {
-			download(artifact.url(), libraryDir.resolve(artifact.path()), artifact.sha1(), artifact.size());
+			Path target = libraryDir.resolve(artifact.path());
+			if (!artifact.path().startsWith(SolarisLwjgl.PREFIX)) {
+				download(artifact.url(), target, artifact.sha1(), artifact.size());
+				continue;
+			}
+			try {
+				download(artifact.url(), target, artifact.sha1(), artifact.size());
+				SolarisLwjgl.unpack(target, SolarisLwjgl.nativeDir(libraryDir), extracted);
+			} catch (IOException error) {
+				throw new IOException("Missing or invalid Solaris SPARC LWJGL port: " + artifact.url()
+						+ ". Check availability or remove the cached file and retry: " + target, error);
+			}
 		}
 	}
 
