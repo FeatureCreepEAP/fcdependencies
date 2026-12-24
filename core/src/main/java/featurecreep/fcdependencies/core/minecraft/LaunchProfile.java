@@ -57,7 +57,7 @@ public final class LaunchProfile {
 		values.put("natives_directory", layout.nativesDir().toString());
 		values.put("library_directory", layout.libraryDir().toString());
 		values.put("launcher_name", "fcdependencies");
-		values.put("launcher_version", "0.1.0");
+		values.put("launcher_version", "12.4");
 		values.put("classpath_separator", File.pathSeparator);
 		values.put("classpath", String.join(File.pathSeparator, classpath));
 

@@ -29,10 +29,10 @@ Gradle:
 fcdependencies {
     minecraftVersion = '26.3'
     runMode = 'featurecreep' // or 'vanilla' (default)
-    featureCreepLoaderVersion = '12'
-    featureCreepBootstrapVersion = '12'
-    featureCreepApiVersion = '12'
-    featureCreepMinecraftApiVersion = '12'
+    featureCreepLoaderVersion = '12.4'
+    featureCreepBootstrapVersion = '12.4'
+    featureCreepApiVersion = '12.4'
+    featureCreepMinecraftApiVersion = '12.4'
     playerName = 'Dev'            // optional
     runDirectory = file('run')    // optional
 }
@@ -44,10 +44,10 @@ Maven (`<configuration>` of `com.asbestosstar:fcdependencies-maven-plugin`):
 <configuration>
     <minecraftVersion>26.3</minecraftVersion>
     <runMode>featurecreep</runMode>
-    <featureCreepLoaderVersion>12</featureCreepLoaderVersion>
-    <featureCreepBootstrapVersion>12</featureCreepBootstrapVersion>
-    <featureCreepApiVersion>12</featureCreepApiVersion>
-    <featureCreepMinecraftApiVersion>12</featureCreepMinecraftApiVersion>
+    <featureCreepLoaderVersion>12.4</featureCreepLoaderVersion>
+    <featureCreepBootstrapVersion>12.4</featureCreepBootstrapVersion>
+    <featureCreepApiVersion>12.4</featureCreepApiVersion>
+    <featureCreepMinecraftApiVersion>12.4</featureCreepMinecraftApiVersion>
 </configuration>
 ```
 
@@ -62,3 +62,13 @@ Run `./gradlew runClient` or `mvn fcdependencies:run-client` normally with a nat
 **Work in progress:** These ports have no hashes until complete. HTTP allows modification in transit; archive checks cannot authenticate executable code. Use only on a trusted network. Official library checksum checks remain in place.
 
 If Mojang is unreachable, a matching cached version.json and all required downloads must already be present. Missing ports stop preparation rather than launching incompatible binaries. To refresh a replaced port, remove its cached JAR under the Minecraft version's `libraries/jp/egoism/asbestosstar/lwjgl/solaris/sparc64/` and prepare again. Native files are extracted under `libraries/featurecreep/solaris-sparc64/` and added to both Java and LWJGL library paths.
+
+## Branch and release policy
+
+`main` tracks the current Extended Support Release (ESR). Like Firefox, we maintain a stable release line alongside ongoing development. Every eighth major version starting with 4 is an ESR: 4, 12, 20, 28, 36, and so on.
+
+ESR point releases, such as 12.4, backport bug fixes from `nightly`. They generally do not include new features. Test ESR fixes on `main`.
+
+`nightly` is the development branch for new features and fixes. Major versions between ESRs, including 13, are nightly releases. Target new features at `nightly` and identify fixes suitable for backporting to `main`.
+
+See [BRANCHES.md](BRANCHES.md).
