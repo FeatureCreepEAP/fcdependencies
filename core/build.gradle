@@ -3,7 +3,6 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'signing'
 }
 
 base.archivesName = 'fcdependencies-core'
@@ -47,9 +46,4 @@ publishing {
             }
         }
     }
-}
-
-signing {
-    useGpgCmd()
-    sign publishing.publications
 }

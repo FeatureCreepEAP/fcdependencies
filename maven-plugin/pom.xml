@@ -85,7 +85,7 @@
         <dependency>
             <groupId>com.asbestosstar</groupId>
             <artifactId>fcdependencies-core</artifactId>
-            <version>12.4</version>
+            <version>${project.version}</version>
         </dependency>
 
         <dependency>
@@ -152,33 +152,6 @@
                 </executions>
             </plugin>
 
-            <!-- GPG Signing Plugin (Required for Central) -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-gpg-plugin</artifactId>
-                <version>3.0.1</version>
-                <executions>
-                    <execution>
-                        <id>sign-artifacts</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>sign</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!-- Central Publishing Plugin (Required for Central) -->
-            <plugin>
-                <groupId>org.sonatype.central</groupId>
-                <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.7.0</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <publishingServerId>central</publishingServerId>
-                    <autoPublish>true</autoPublish>
-                </configuration>
-            </plugin>
         </plugins>
     </build>
 

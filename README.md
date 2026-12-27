@@ -72,3 +72,14 @@ ESR point releases, such as 12.4, backport bug fixes from `nightly`. They genera
 `nightly` is the development branch for new features and fixes. Major versions between ESRs, including 13, are nightly releases. Target new features at `nightly` and identify fixes suitable for backporting to `main`.
 
 See [BRANCHES.md](BRANCHES.md).
+
+## Publishing a release
+
+Keep the versions in `build.gradle` and `maven-plugin/pom.xml` in sync. With JDK 25,
+run `./gradlew clean build :core:publishMavenPublicationToMavenLocal`, then
+`mvn -f maven-plugin/pom.xml clean verify`. Commit the version changes and push a
+matching numeric tag (for example, `v12.4`). GitHub Actions verifies both builds
+and publishes the core and both plugins (binary, sources, Javadoc, and POM), plus
+the Gradle plugin marker POM, as GitHub Release assets. No Central credentials
+or signing keys are needed. Release assets are downloads, not a Maven repository;
+install them locally or publish them to a repository that your build can resolve.

@@ -4,7 +4,6 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion
 plugins {
     id 'java-gradle-plugin'
     id 'maven-publish'
-    id 'signing'
 }
 
 base.archivesName = 'fcdependencies-gradle-plugin'
@@ -40,11 +39,6 @@ publishing {
             description = 'Provides runClient and runServer for Minecraft 26.1.2 and newer, vanilla or FeatureCreep.'
         }
     }
-}
-
-signing {
-    useGpgCmd()
-    sign publishing.publications
 }
 
 gradlePlugin {
